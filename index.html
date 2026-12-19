@@ -11,9 +11,9 @@ button,input{font:inherit}.hero{min-height:330px;display:flex;align-items:center
 .topbar{position:sticky;top:0;z-index:5;background:#101110ed;backdrop-filter:blur(12px);border-bottom:1px solid #2a2927;padding:12px max(16px,calc((100% - 1120px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between}
 .lang button{border:1px solid #51463f;color:var(--cream);background:#1b1b1a;padding:8px 14px;border-radius:20px;cursor:pointer}.lang button.active{background:var(--copper);border-color:var(--copper);color:#fff}
 main{max-width:1120px;margin:auto;padding:24px 16px 60px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 16px}.section-title h2{margin:0;font-size:22px}.section-title span{color:var(--muted);font-size:12px}
-.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category{position:relative;overflow:hidden;min-height:185px;border:1px solid #70442f;border-radius:14px;background:#222;cursor:pointer;text-align:left;padding:0;color:white}.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.82))}.category:hover img{transform:scale(1.05)}.category .catlabel{position:absolute;z-index:1;right:16px;bottom:16px;left:16px;text-shadow:0 2px 10px #000}.catlabel b{display:block;color:#fff;font-size:17px}.catlabel small{display:block;color:#f0b18b;margin-top:5px;font-size:14px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category{position:relative;overflow:hidden;min-height:185px;border:1px solid #70442f;border-radius:14px;background:#222;cursor:pointer;text-align:left;padding:0;color:white}.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.82))}.category:hover img{transform:scale(1.05)}.category.active{outline:2px solid var(--copper)}.category .catlabel{position:absolute;z-index:1;right:16px;bottom:16px;left:16px;text-shadow:0 2px 10px #000}.catlabel b{display:block;color:#fff;font-size:17px}.catlabel small{display:block;color:#f0b18b;margin-top:5px;font-size:14px}
 .search{width:100%;margin:22px 0 6px;padding:14px 16px;border:1px solid #393735;border-radius:10px;background:#171817;color:#fff;outline:none}.search:focus{border-color:var(--copper)}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{display:flex;gap:13px;align-items:center;background:var(--panel);border:1px solid #292a28;border-radius:12px;padding:10px;min-width:0}.item img{width:92px;height:92px;object-fit:cover;border-radius:9px;background:#292929}.info{min-width:0;flex:1}.name{display:flex;justify-content:space-between;gap:8px;align-items:start}.name h3{margin:0;font-size:16px}.price{white-space:nowrap;color:#f0a174;font-weight:bold}.arabic{font-size:13px;color:#d1c8c0;margin-top:5px}.desc,.ingredients{font-size:12px;line-height:1.5;color:var(--muted);margin-top:6px}.ingredients{color:#d4a98e}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{display:flex;gap:13px;align-items:center;background:var(--panel);border:1px solid #292a28;border-radius:12px;padding:14px;min-width:0}.item img{width:92px;height:92px;object-fit:cover;border-radius:9px;background:#292929;flex-shrink:0}.info{min-width:0;flex:1}.name{display:flex;justify-content:space-between;gap:8px;align-items:start}.name h3{margin:0;font-size:16px}.price{white-space:nowrap;color:#f0a174;font-weight:bold}.arabic{font-size:13px;color:#d1c8c0;margin-top:5px}.desc,.ingredients{font-size:12px;line-height:1.5;color:var(--muted);margin-top:6px}.ingredients{color:#d4a98e}
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #48423d;border-radius:12px}
 footer{text-align:center;padding:28px 16px;color:#817b75;border-top:1px solid #292929;font-size:12px}
 [dir=rtl] .name{flex-direction:row-reverse}[dir=rtl] .catlabel{text-align:right}
@@ -31,7 +31,7 @@ footer{text-align:center;padding:28px 16px;color:#817b75;border-top:1px solid #2
 <div class="items" id="items"><div class="empty">Loading menu…</div></div>
 </main><footer>TRIPLE · DRIVE THRU</footer>
 <script>
-const CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vS0YVVME1_ff3Z_4DXX4F6rvf3LwVrkzikT_8qd2pcMEmJFU3k_xZBEuG9OJ0Lw0IVpI0kBV6UHnv6j/pub?gid=0&single=true&output=csv';
+const CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSk_WV5mh0LkB8DkYA-4stfnF6NG_14DL3TWy7ZFOOyQ8Kve2ZGp6RjbOp32kfq6w/pub?gid=2019994113&single=true&output=csv';
 const categories=[
 ['Hot Coffee','القهوة الساخنة','hot-coffee'],
 ['Iced Coffee','القهوة المثلجة','iced-coffee'],
@@ -45,13 +45,68 @@ const categories=[
 ];
 let data=[],lang='en',selectedCategory='';
 function parseCSV(s){let out=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c=='"'&&q&&n=='"'){v+='"';i++}else if(c=='"'){q=!q}else if(c==','&&!q){row.push(v);v=''}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;row.push(v);if(row.some(x=>x!==''))out.push(row);row=[];v=''}else v+=c}if(v!==''||row.length){row.push(v);out.push(row)}return out}
-function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function catInfo(c){return categories.find(x=>x[0]===c)||[c,c,'hot-coffee']}
-function imagePath(raw,cat){if(raw&&raw.trim())return raw.trim();return 'assets/categories/'+catInfo(cat)[2]+'.jpg'}
-function drawCategories(){document.getElementById('categories').innerHTML=categories.map(c=>`<button class="category" data-cat="${esc(c[0])}"><img src="assets/categories/${c[2]}.jpg" alt=""><span class="catlabel"><b>${lang==='en'?esc(c[0]):esc(c[1])}</b><small>${lang==='en'?'Explore menu':'استكشف المنيو'}　↗</small></span></button>`).join('');document.querySelectorAll('.category').forEach(b=>b.onclick=()=>{selectedCategory=selectedCategory===b.dataset.cat?'':b.dataset.cat;drawItems();document.getElementById('menuTitle').scrollIntoView({behavior:'smooth',block:'start'})})}
-function drawItems(){let term=document.getElementById('search').value.toLowerCase();let list=data.filter(x=>(!selectedCategory||x.cat===selectedCategory)&&[x.name,x.ar,x.desc,x.ingEn,x.ingAr].join(' ').toLowerCase().includes(term));document.getElementById('itemsCount').textContent=list.length;document.getElementById('items').innerHTML=list.length?list.map(x=>`<article class="item"><img src="${esc(imagePath(x.image,x.cat))}" alt="${esc(x.name)}" loading="lazy"><div class="info"><div class="name"><h3>${esc(lang==='en'?x.name:x.ar||x.name)}</h3><span class="price">${x.price?esc(x.price)+' EGP':''}</span></div>${lang==='en'&&x.ar?`<div class="arabic">${esc(x.ar)}</div>`:''}${x.desc?`<div class="desc">${esc(x.desc)}</div>`:''}${(lang==='en'?x.ingEn:x.ingAr)?`<div class="ingredients">${lang==='en'?'Ingredients: ':'المكونات: '}${esc(lang==='en'?x.ingEn:x.ingAr)}</div>`:''}</div></article>`).join(''):'<div class="empty">No matching items</div>'}
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.getElementById('enBtn').classList.toggle('active',l==='en');document.getElementById('arBtn').classList.toggle('active',l==='ar');document.getElementById('categoriesTitle').textContent=l==='en'?'Explore Categories':'الأقسام الرئيسية';document.getElementById('menuTitle').textContent=l==='en'?'Our Menu':'المنيو';document.getElementById('search').placeholder=l==='en'?'Search the menu…':'ابحث في المنيو…';drawCategories();drawItems()}
-async function load(){try{let res=await fetch(CSV_URL);if(!res.ok)throw Error('CSV unavailable');let raw=parseCSV(await res.text());data=raw.slice(1).filter(r=>r[0]&&r[1]).map(r=>({cat:r[0],name:r[1],ar:r[2],price:r[3],desc:r[4],image:r[5],available:String(r[6]).toLowerCase()!=='false',featured:String(r[7]).toLowerCase()==='true',ingEn:r[8]||'',ingAr:r[9]||''})).filter(x=>x.available);drawCategories();drawItems();}catch(e){document.getElementById('items').innerHTML='<div class="empty">Could not load menu data. Check that the Google Sheet is published as CSV.</div>';drawCategories()}}
-document.getElementById('enBtn').onclick=()=>setLang('en');document.getElementById('arBtn').onclick=()=>setLang('ar');document.getElementById('search').oninput=drawItems;setLang('en');load();
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]))}
+function drawCategories(){
+  document.getElementById('categories').innerHTML=categories.map(c=>`<button class="category ${selectedCategory===c[0]?'active':''}" data-cat="${esc(c[0])}"><img src="assets/categories/${c[2]}.jpg" alt=""><span class="catlabel"><b>${lang==='en'?esc(c[0]):esc(c[1])}</b><small>${lang==='en'?'Explore menu':'استكشف المنيو'} ↗</small></span></button>`).join('');
+  document.querySelectorAll('.category').forEach(b=>b.onclick=()=>{
+    selectedCategory=selectedCategory===b.dataset.cat?'':b.dataset.cat;
+    drawCategories();
+    drawItems();
+    document.getElementById('menuTitle').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+function drawItems(){
+  const term=document.getElementById('search').value.toLowerCase();
+  const list=data.filter(x=>(!selectedCategory||x.cat===selectedCategory)&&[x.name,x.ar,x.desc,x.ingEn,x.ingAr].join(' ').toLowerCase().includes(term));
+  document.getElementById('itemsCount').textContent=list.length;
+  document.getElementById('items').innerHTML=list.length?list.map(x=>{
+    const hasImg=x.image&&x.image.trim();
+    const priceText=x.price&&x.price.trim()?esc(x.price.trim())+' EGP':(lang==='en'?'Price soon':'السعر قريبًا');
+    const ing=lang==='en'?x.ingEn:x.ingAr;
+    return `<article class="item">
+      ${hasImg?`<img src="${esc(x.image.trim())}" alt="${esc(x.name)}" loading="lazy">`:''}
+      <div class="info">
+        <div class="name"><h3>${esc(lang==='en'?x.name:x.ar||x.name)}</h3><span class="price">${priceText}</span></div>
+        ${lang==='en'&&x.ar?`<div class="arabic">${esc(x.ar)}</div>`:''}
+        ${x.desc?`<div class="desc">${esc(x.desc)}</div>`:''}
+        ${ing?`<div class="ingredients">${lang==='en'?'Ingredients: ':'المكونات: '}${esc(ing)}</div>`:''}
+      </div>
+    </article>`;
+  }).join(''):'<div class="empty">No matching items</div>';
+}
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.getElementById('enBtn').classList.toggle('active',l==='en');
+  document.getElementById('arBtn').classList.toggle('active',l==='ar');
+  document.getElementById('categoriesTitle').textContent=l==='en'?'Explore Categories':'الأقسام الرئيسية';
+  document.getElementById('menuTitle').textContent=l==='en'?'Our Menu':'المنيو';
+  document.getElementById('search').placeholder=l==='en'?'Search the menu…':'ابحث في المنيو…';
+  drawCategories();
+  drawItems();
+}
+async function load(){
+  try{
+    const res=await fetch(CSV_URL);
+    if(!res.ok)throw Error('CSV unavailable');
+    const raw=parseCSV(await res.text());
+    data=raw.slice(1).filter(r=>r[0]&&r[1]).map(r=>({
+      cat:r[0],name:r[1],ar:r[2],price:r[3],desc:r[4],image:r[5],
+      available:String(r[6]).toLowerCase()!=='false',
+      featured:String(r[7]).toLowerCase()==='true',
+      ingEn:r[8]||'',ingAr:r[9]||''
+    })).filter(x=>x.available);
+    drawCategories();
+    drawItems();
+  }catch(e){
+    document.getElementById('items').innerHTML='<div class="empty">Could not load menu data. Check that the Google Sheet is published as CSV.</div>';
+    drawCategories();
+  }
+}
+document.getElementById('enBtn').onclick=()=>setLang('en');
+document.getElementById('arBtn').onclick=()=>setLang('ar');
+document.getElementById('search').oninput=drawItems;
+setLang('en');
+load();
 </script></body></html>
