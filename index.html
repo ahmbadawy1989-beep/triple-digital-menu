@@ -122,7 +122,7 @@ const categories=[
 ];
 let data=[],reviews=[],lang='en',selectedCategory='',selectedRating=5,currentPayText='';
 function parseCSV(s){let out=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c=='"'&&q&&n=='"'){v+='"';i++}else if(c=='"'){q=!q}else if(c==','&&!q){row.push(v);v=''}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;row.push(v);if(row.some(x=>x!==''))out.push(row);row=[];v=''}else v+=c}if(v!==''||row.length){row.push(v);out.push(row)}return out}
-function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]))}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawCategories(){
   document.getElementById('categories').innerHTML=categories.map(c=>`<button class="category ${selectedCategory===c[0]?'active':''}" data-cat="${esc(c[0])}"><img src="assets/categories/${c[2]}.jpg" alt=""><span class="catlabel"><b>${lang==='en'?esc(c[0]):esc(c[1])}</b><small>${lang==='en'?'Explore menu':'استكشف المنيو'} ↗</small></span></button>`).join('');
   document.querySelectorAll('.category').forEach(b=>b.onclick=()=>{
