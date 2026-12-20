@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010"><title>TRIPLE | Digital Menu</title>
-.hero{...url('assets/cover-background.jpg') center/cover;...}:root{--bg:#0d0e0e;--panel:#171817;--copper:#c6602f;--cream:#f3eee7;--muted:#a7a19b}
+<style>
+:root{--bg:#0d0e0e;--panel:#171817;--copper:#c6602f;--cream:#f3eee7;--muted:#a7a19b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,"Noto Sans Arabic",sans-serif}
 button,input,textarea{font:inherit}.hero{min-height:330px;display:flex;align-items:center;justify-content:center;text-align:center;padding:34px 18px;background:linear-gradient(90deg,rgba(8,8,8,.68),rgba(8,8,8,.88),rgba(8,8,8,.68)),url('assets/cover-background.jpg') center/cover;border-bottom:1px solid #9a4c29}
-.brand{display:flex;align-items:center;flex-direction:column;gap:8px}.brand img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 20px #000)}.brand h1{margin:0;font-size:clamp(34px,7vw,66px);letter-spacing:.18em;color:var(--copper)}.brand p{margin:0;color:#eee;letter-spacing:.22em;font-size:12px}
 .topbar{position:sticky;top:0;z-index:5;background:#101110ed;backdrop-filter:blur(12px);border-bottom:1px solid #2a2927;padding:12px max(16px,calc((100% - 1120px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .quick-icons{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
 .icon-btn{width:100%;border-radius:12px;border:1px solid #393735;background:var(--panel);color:var(--cream);display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;text-decoration:none;transition:.2s;justify-content:flex-start}
@@ -29,15 +29,16 @@ main{max-width:1120px;margin:auto;padding:20px 16px 60px}.section-title{display:
 .pay-value{background:#101110;border:1px solid #393735;border-radius:10px;padding:12px;font-size:17px;font-weight:bold;color:#f0a174;text-align:center;direction:ltr;user-select:all}
 footer{text-align:center;padding:28px 16px;color:#817b75;border-top:1px solid #292929;font-size:12px}
 [dir=rtl] .name,[dir=rtl] .rev-head{flex-direction:row-reverse}[dir=rtl] .catlabel{text-align:right}
-@media(max-width:700px){.hero{min-height:260px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{min-height:155px}.items,.reviews-list{grid-template-columns:1fr}.topbar{padding:10px 14px}.brand img{width:90px;height:90px}}
+@media(max-width:700px){.hero{min-height:260px}.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{min-height:155px}.items,.reviews-list{grid-template-columns:1fr}.topbar{padding:10px 14px}}
 @media(max-width:390px){.categories{grid-template-columns:1fr}.category{min-height:165px}}
 </style></head>
 <body>
-<header class="hero"></header><div class="topbar">
+<header class="hero" aria-label="TRIPLE Cover"></header>
+<div class="topbar">
   <strong style="letter-spacing:.12em;color:#d47a4c">TRIPLE MENU</strong>
   <div class="lang">
-    <button id="enBtn" class="active">EN</button>
-    <button id="arBtn">عربي</button>
+    <button id="enBtn" class="active" type="button">EN</button>
+    <button id="arBtn" type="button">عربي</button>
   </div>
 </div>
 <main>
@@ -178,6 +179,7 @@ function setLang(l){
   document.getElementById('vfLabel').textContent=l==='en'?'Vodafone Cash':'فودافون كاش';
   document.getElementById('instaLabel').textContent=l==='en'?'InstaPay':'إنستاباي';
   document.getElementById('categoriesTitle').textContent=l==='en'?'Explore Categories':'الأقسام الرئيسية';
+  document.getElementById('countLabel').textContent=l==='en'?'9 categories':'9 أقسام';
   document.getElementById('menuTitle').textContent=l==='en'?'Our Menu':'المنيو';
   document.getElementById('search').placeholder=l==='en'?'Search the menu…':'ابحث في المنيو…';
   document.getElementById('reviewsTitle').textContent=l==='en'?'Customer Reviews':'آراء العملاء وتقييم المكان';
