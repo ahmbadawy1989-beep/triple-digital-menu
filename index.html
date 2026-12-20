@@ -9,13 +9,14 @@
 button,input,textarea{font:inherit}.hero{min-height:330px;display:flex;align-items:center;justify-content:center;text-align:center;padding:34px 18px;background:linear-gradient(90deg,rgba(8,8,8,.68),rgba(8,8,8,.88),rgba(8,8,8,.68)),url('assets/cover-background.jpg') center/cover;border-bottom:1px solid #9a4c29}
 .brand{display:flex;align-items:center;flex-direction:column;gap:8px}.brand img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 20px #000)}.brand h1{margin:0;font-size:clamp(34px,7vw,66px);letter-spacing:.18em;color:var(--copper)}.brand p{margin:0;color:#eee;letter-spacing:.22em;font-size:12px}
 .topbar{position:sticky;top:0;z-index:5;background:#101110ed;backdrop-filter:blur(12px);border-bottom:1px solid #2a2927;padding:12px max(16px,calc((100% - 1120px)/2));display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.quick-icons{display:flex;align-items:center;gap:6px}
-.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid #51463f;background:#1b1b1a;color:var(--cream);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;transition:.2s}
-.icon-btn:hover{border-color:var(--copper);color:#f0a174;transform:translateY(-1px)}
+.quick-icons{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.icon-btn{width:100%;border-radius:12px;border:1px solid #393735;background:var(--panel);color:var(--cream);display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;text-decoration:none;transition:.2s;justify-content:flex-start}
+.icon-btn:hover{border-color:var(--copper);color:#f0a174}
+.icon-badge{width:34px;height:34px;border-radius:50%;border:1px solid #51463f;background:#1b1b1a;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-label{font-size:14px;font-weight:bold;letter-spacing:.02em}
 .lang{display:flex;gap:6px}
 .lang button{border:1px solid #51463f;color:var(--cream);background:#1b1b1a;padding:8px 14px;border-radius:20px;cursor:pointer}.lang button.active{background:var(--copper);border-color:var(--copper);color:#fff}
-main{max-width:1120px;margin:auto;padding:24px 16px 60px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 16px}.section-title h2{margin:0;font-size:22px}.section-title span{color:var(--muted);font-size:12px}
+main{max-width:1120px;margin:auto;padding:20px 16px 60px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:22px 0 16px}.section-title h2{margin:0;font-size:22px}.section-title span{color:var(--muted);font-size:12px}
 .categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.category{position:relative;overflow:hidden;min-height:185px;border:1px solid #70442f;border-radius:14px;background:#222;cursor:pointer;text-align:left;padding:0;color:white}.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}.category:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.82))}.category:hover img{transform:scale(1.05)}.category.active{outline:2px solid var(--copper)}.category .catlabel{position:absolute;z-index:1;right:16px;bottom:16px;left:16px;text-shadow:0 2px 10px #000}.catlabel b{display:block;color:#fff;font-size:17px}.catlabel small{display:block;color:#f0b18b;margin-top:5px;font-size:14px}
 .search{width:100%;margin:22px 0 6px;padding:14px 16px;border:1px solid #393735;border-radius:10px;background:#171817;color:#fff;outline:none}.search:focus{border-color:var(--copper)}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.item{display:flex;gap:13px;align-items:center;background:var(--panel);border:1px solid #292a28;border-radius:12px;padding:14px;min-width:0}.item img{width:92px;height:92px;object-fit:cover;border-radius:9px;background:#292929;flex-shrink:0}.info{min-width:0;flex:1}.name{display:flex;justify-content:space-between;gap:8px;align-items:start}.name h3{margin:0;font-size:16px}.price{white-space:nowrap;color:#f0a174;font-weight:bold}.arabic{font-size:13px;color:#d1c8c0;margin-top:5px}.desc,.ingredients{font-size:12px;line-height:1.5;color:var(--muted);margin-top:6px}.ingredients{color:#d4a98e}
@@ -36,25 +37,26 @@ footer{text-align:center;padding:28px 16px;color:#817b75;border-top:1px solid #2
 <header class="hero"><div class="brand"><img src="assets/triple-logo.svg" alt="TRIPLE Drive Thru logo"><h1>TRIPLE</h1><p>DRIVE THRU · COFFEE & MORE</p></div></header>
 <div class="topbar">
   <strong style="letter-spacing:.12em;color:#d47a4c">TRIPLE MENU</strong>
-  <div class="top-actions">
-    <div class="quick-icons" aria-label="Quick actions">
-      <a id="fbLink" class="icon-btn" href="https://www.facebook.com/TriplrDrivrthru/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.7v3.2h2.8V22h3z"/></svg>
-      </a>
-      <button id="vfBtn" class="icon-btn" type="button" title="Vodafone Cash" aria-label="Vodafone Cash">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5c1.5-2 5.5-2 7 0M9 14.5h6M12 7.5v9"/></svg>
-      </button>
-      <button id="instapayBtn" class="icon-btn" type="button" title="InstaPay" aria-label="InstaPay">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
-      </button>
-    </div>
-    <div class="lang">
-      <button id="enBtn" class="active">EN</button>
-      <button id="arBtn">عربي</button>
-    </div>
+  <div class="lang">
+    <button id="enBtn" class="active">EN</button>
+    <button id="arBtn">عربي</button>
   </div>
 </div>
 <main>
+<div class="quick-icons" aria-label="Quick actions">
+  <a id="fbLink" class="icon-btn" href="https://www.facebook.com/TriplrDrivrthru/" target="_blank" rel="noopener">
+    <span class="icon-badge"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.7v3.2h2.8V22h3z"/></svg></span>
+    <span id="fbLabel" class="icon-label">Facebook Page</span>
+  </a>
+  <button id="vfBtn" class="icon-btn" type="button">
+    <span class="icon-badge"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5c1.5-2 5.5-2 7 0M9 14.5h6M12 7.5v9"/></svg></span>
+    <span id="vfLabel" class="icon-label">Vodafone Cash</span>
+  </button>
+  <button id="instapayBtn" class="icon-btn" type="button">
+    <span class="icon-badge"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+    <span id="instaLabel" class="icon-label">InstaPay</span>
+  </button>
+</div>
 <div class="section-title"><h2 id="categoriesTitle">Explore Categories</h2><span id="countLabel">9 categories</span></div>
 <div class="categories" id="categories"></div>
 <input id="search" class="search" type="search" placeholder="Search the menu…">
@@ -122,7 +124,7 @@ const categories=[
 ];
 let data=[],reviews=[],lang='en',selectedCategory='',selectedRating=5,currentPayText='';
 function parseCSV(s){let out=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c=='"'&&q&&n=='"'){v+='"';i++}else if(c=='"'){q=!q}else if(c==','&&!q){row.push(v);v=''}else if((c=='\n'||c=='\r')&&!q){if(c=='\r'&&n=='\n')i++;row.push(v);if(row.some(x=>x!==''))out.push(row);row=[];v=''}else v+=c}if(v!==''||row.length){row.push(v);out.push(row)}return out}
-function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]))}
 function drawCategories(){
   document.getElementById('categories').innerHTML=categories.map(c=>`<button class="category ${selectedCategory===c[0]?'active':''}" data-cat="${esc(c[0])}"><img src="assets/categories/${c[2]}.jpg" alt=""><span class="catlabel"><b>${lang==='en'?esc(c[0]):esc(c[1])}</b><small>${lang==='en'?'Explore menu':'استكشف المنيو'} ↗</small></span></button>`).join('');
   document.querySelectorAll('.category').forEach(b=>b.onclick=()=>{
@@ -174,6 +176,9 @@ function setLang(l){
   document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.getElementById('enBtn').classList.toggle('active',l==='en');
   document.getElementById('arBtn').classList.toggle('active',l==='ar');
+  document.getElementById('fbLabel').textContent=l==='en'?'Facebook Page':'صفحة فيسبوك';
+  document.getElementById('vfLabel').textContent=l==='en'?'Vodafone Cash':'فودافون كاش';
+  document.getElementById('instaLabel').textContent=l==='en'?'InstaPay':'إنستاباي';
   document.getElementById('categoriesTitle').textContent=l==='en'?'Explore Categories':'الأقسام الرئيسية';
   document.getElementById('menuTitle').textContent=l==='en'?'Our Menu':'المنيو';
   document.getElementById('search').placeholder=l==='en'?'Search the menu…':'ابحث في المنيو…';
